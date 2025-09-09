@@ -14,11 +14,9 @@ class AuthService
 
         if (!$user) {
             $user = $this->register($credentials);
-        }
-
-        if (!Hash::check($credentials['password'], $user->password)) {
+        } else if (!Hash::check($credentials['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email|password' => ['The provided credentials are incorrect.'],
             ]);
         }
 

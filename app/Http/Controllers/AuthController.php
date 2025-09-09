@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Auth\LoginRequest as AuthRequest;
 use App\Services\AuthService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -13,16 +15,20 @@ class AuthController extends Controller
         private readonly AuthService $authService,
     ) {}
 
-    public function login(Request $request): JsonResponse
+    public function login(AuthRequest $request): JsonResponse
     {
-        $data = $request->validate([
-            'email' => 'required|string|email',
-            'password' => 'required|string',
-        ]);
+        $data = $request->validated();
 
-        $token = $this->authService->login($data);
+        try {
+            $token = $this->authService->login($data);
 
-        return response()->json(['token' => $token]);
+            return response()->json(['token' => $token]);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'message' => 'Authentication failed',
+                'errors' => $e->errors(),
+            ], 401);
+        }
     }
 
     public function logout(Request $request): Response
