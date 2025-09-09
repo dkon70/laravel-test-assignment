@@ -1,0 +1,27 @@
+services:
+  database:
+    container_name: database
+    image: mariadb:${MARIADB_VERSION}
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    healthcheck:
+      test: [ "CMD", "healthcheck.sh", "--su-mysql", "--connect", "--innodb_initialized" ]
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: always
+    volumes:
+      - database_data:/var/lib/mysql
+    networks:
+      - app-network
+
+volumes:
+  database_data:
+
+networks:
+  app-network:
