@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Services\AuthService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
+    public function __construct(
+        private readonly AuthService $authService,
+    ) {}
+
     public function login(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -18,29 +20,15 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        $user = User::where(['email' => $data['email']])->first();
-
-        if (!$user) {
-            $user = User::create([
-                'email' => $data['email'],
-                'password' => Hash::make($data['password']),
-            ]);
-        } else if (!Hash::check($data['password'], $user->password)) {
-            throw ValidationException::withMessages(['Credentials are incorrect']);
-        }
-
-        if (!Hash::check($data['password'], $user->password)) {
-            throw ValidationException::withMessages(['Credentials are incorrect']);
-        }
-
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $this->authService->login($data);
 
         return response()->json(['token' => $token]);
     }
 
     public function logout(Request $request): Response
     {
-        $request->user()->currentAccessToken()->delete();
+        $user = $request->user();
+        $this->authService->logout($user);
 
         return response()->noContent();
     }
