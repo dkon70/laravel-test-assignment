@@ -32,7 +32,7 @@ const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
-            <AppButton type="submit" label="Login/Register" />
+            <AppButton type="submit">Login/Register</AppButton>
         </form>
     )
 }

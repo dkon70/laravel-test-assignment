@@ -17,7 +17,7 @@ const Header = () => {
             <h3 className={clsx('font-bold text-xl')}>{import.meta.env.VITE_APP_NAME}</h3>
             <div className={clsx('flex gap-5 justify-end items-center')}>
                 {auth.user && <p>{auth.user.email}</p>}
-                <AppButton onClick={handleLogout} label="Logout" />
+                <AppButton onClick={handleLogout}>Logout</AppButton>
             </div>
         </div>
     )

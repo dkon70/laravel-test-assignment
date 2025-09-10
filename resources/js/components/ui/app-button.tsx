@@ -1,16 +1,16 @@
 import { Button } from '@headlessui/react'
 import clsx from 'clsx'
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 
 interface AppButtonProps {
-    label: string
+    children: ReactNode
     type?: 'submit' | 'button' | 'reset'
 
     onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
 }
 
-const AppButton = ({ type, label, onClick }: AppButtonProps) => {
+const AppButton = ({ type, children, onClick }: AppButtonProps) => {
     return (
         <Button
             type={type || 'button'}
@@ -22,7 +22,7 @@ const AppButton = ({ type, label, onClick }: AppButtonProps) => {
                 'text-white transition-colors duration-200'
             )}
         >
-            {label}
+            {children}
         </Button>
     )
 }
