@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Address\AddressRequest;
-use App\Services\AddressService;
+use App\Services\UserAddressesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AddressController extends Controller
+class UserAddressesController extends Controller
 {
-    public function saveAddress(AddressRequest $request, AddressService $addressService): JsonResponse
+    public function saveAddress(AddressRequest $request, UserAddressesService $addressService): JsonResponse
     {
         $data = $request->validated();
         $user = $request->user();
@@ -27,7 +27,7 @@ class AddressController extends Controller
         return response()->json(['addresses' => $user->addresses]);
     }
 
-    public function deleteAddress(Request $request, AddressService $addressService, int $id): JsonResponse
+    public function deleteAddress(Request $request, UserAddressesService $addressService, int $id): JsonResponse
     {
         $user = $request->user();
 

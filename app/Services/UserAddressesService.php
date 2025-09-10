@@ -6,7 +6,7 @@ use App\Models\Address;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 
-class AddressService
+class UserAddressesService
 {
     private const int MAX_ADDRESSES_PER_USER = 10;
 
