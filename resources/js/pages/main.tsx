@@ -5,20 +5,23 @@ import { getDadataSuggestions } from '@/api/dadata'
 import { debounce } from 'lodash'
 import { AddressResponse, DaDataSuggestions } from '@/types/responses'
 import AddressCard from '@/components/address-card'
-import { getAddresses, saveAddress } from '@/api/address'
+import { getAddresses, saveAddress, deleteAddress } from '@/api/address'
 
 
 const Main = () => {
     const [address, setAddress] = useState('')
     const [suggestions, setSuggestions] = useState<DaDataSuggestions[]>([])
-    const [userAddresses, setUserAddresses] = useState<string[]>([])
+    const [userAddresses, setUserAddresses] = useState<AddressResponse[]>([])
 
     useEffect(() => {
-        getAddresses().then((res) => {
-            const addresses: AddressResponse[] = res.data.addresses
-            setUserAddresses(Array.from(addresses.map((el) => el.address)))
-        })
+        updateAddresses()
     }, [])
+
+    const updateAddresses = async () => {
+        const res = await getAddresses()
+        const addresses: AddressResponse[] = res.data.addresses
+        setUserAddresses(addresses)
+    }
 
     const debouncedFetch = useMemo(
         () =>
@@ -41,12 +44,15 @@ const Main = () => {
     }
 
     const handleSaveAddress = async (address: string) => {
-        if (!userAddresses.includes(address)) {
+        if (!userAddresses.some((el) => el.address === address)) {
             await saveAddress(address)
-            setUserAddresses((prev) => {
-                return [...prev, address]
-            })
+            await updateAddresses()
         }
+    }
+
+    const handleDeleteAddress = async (id: number) => {
+        await deleteAddress(id)
+        await updateAddresses()
     }
 
     return (
@@ -63,7 +69,9 @@ const Main = () => {
                         {suggestions?.length > 0 && suggestions.map((suggestion) => (
                             <AddressCard
                                 buttonLabel="💾"
-                                buttonDisabled={userAddresses.includes(suggestion.value)}
+                                buttonDisabled={
+                                    userAddresses.some((el) => el.address === suggestion.value)
+                                }
                                 onButtonClick={() => handleSaveAddress(suggestion.value)}
                                 key={suggestion.value}
                                 address={suggestion.value}
@@ -77,9 +85,9 @@ const Main = () => {
                         {userAddresses.length > 0 && userAddresses.map((userAddress) => (
                             <AddressCard
                                 buttonLabel="❌"
-                                onButtonClick={console.log}
-                                key={userAddress}
-                                address={userAddress}
+                                onButtonClick={() => handleDeleteAddress(userAddress.id)}
+                                key={userAddress.id}
+                                address={userAddress.address}
                             />
                         ))}
                     </section>

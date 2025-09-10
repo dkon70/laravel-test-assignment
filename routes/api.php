@@ -12,4 +12,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/dadata/suggestions', [DaDataController::class, 'getSuggestions'])->name('dadata.suggestions');
     Route::post('/address', [AddressController::class, 'saveAddress'])->name('address.save');
     Route::get('/address', [AddressController::class, 'getUserAddresses'])->name('address.list');
+    Route::delete('/address/{id}', [AddressController::class, 'deleteAddress'])->name('address.address-delete');
 });

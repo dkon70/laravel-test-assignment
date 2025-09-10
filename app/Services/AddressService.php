@@ -28,4 +28,9 @@ class AddressService
 
         $user->addresses()->attach($address->id);
     }
+
+    public function removeAddressFromUser(int $id, User $user): void
+    {
+        $user->addresses()->detach($id);
+    }
 }

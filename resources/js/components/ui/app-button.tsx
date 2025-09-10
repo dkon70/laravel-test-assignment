@@ -22,7 +22,8 @@ const AppButton = ({ type, children, disabled, onClick }: AppButtonProps) => {
                 'px-4 py-2 text-sm font-medium',
                 'bg-sky-600 hover:bg-sky-500 active:bg-sky-700',
                 'text-white transition-colors duration-200',
-                'disabled:bg-gray-400 disabled:cursor-default disabled:hover:bg-gray-400 disabled:active:bg-gray-400',
+                'disabled:bg-gray-400 disabled:cursor-default disabled:hover:bg-gray-400',
+                'disabled:active:bg-gray-400',
             )}
         >
             {children}

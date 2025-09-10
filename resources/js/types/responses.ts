@@ -7,6 +7,6 @@ export interface DaDataResponse {
 }
 
 export interface AddressResponse {
-    id: string
+    id: number
     address: string
 }

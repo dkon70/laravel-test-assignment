@@ -1,5 +1,5 @@
 import AppButton from '@/components/ui/app-button'
-import React from 'react';
+import React from 'react'
 
 interface AddressCardProps {
     address: string
