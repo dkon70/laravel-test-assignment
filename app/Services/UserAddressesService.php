@@ -12,21 +12,17 @@ class UserAddressesService
 
     public function saveAddress(array $data, User $user): void
     {
-        if (count($user->addresses) >= self::MAX_ADDRESSES_PER_USER) {
+        if ($user->addresses->count() >= self::MAX_ADDRESSES_PER_USER) {
             throw ValidationException::withMessages([
                 'address' => 'There are too many addresses'
             ]);
         }
 
-        $address = Address::where('address', $data['address'])->first();
+        $address = Address::firstOrCreate(['address' => $data['address']]);
 
-        if (!$address) {
-            $address = Address::create([
-                'address' => $data['address'],
-            ]);
+        if (!$user->addresses->contains($address->id)) {
+            $user->addresses()->attach($address->id);
         }
-
-        $user->addresses()->attach($address->id);
     }
 
     public function removeAddressFromUser(int $id, User $user): void
