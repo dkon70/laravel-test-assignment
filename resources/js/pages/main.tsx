@@ -1,7 +1,9 @@
+import Header from '@/components/header'
+
 const Main = () => {
     return (
         <>
-            <p>main page</p>
+            <Header />
         </>
     )
 }

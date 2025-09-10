@@ -3,12 +3,13 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
-    public function login(array $credentials): string
+    public function login(array $credentials): void
     {
         $user = User::where('email', $credentials['email'])->first();
 
@@ -20,12 +21,12 @@ class AuthService
             ]);
         }
 
-        return $user->createToken('auth_token')->plainTextToken;
+        auth()->login($user);
     }
 
-    public function logout(User $user): void
+    public function logout(): void
     {
-        $user->currentAccessToken()->delete();
+        Auth::guard('web')->logout();
     }
 
     private function register(array $credentials): User
