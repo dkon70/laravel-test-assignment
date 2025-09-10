@@ -5,10 +5,11 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DaDataController;
 use App\Http\Controllers\AddressController;
 
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 
-Route::post('/dadata/suggestions', [DaDataController::class, 'getSuggestions'])->middleware('auth:sanctum');
-
-Route::post('/address', [AddressController::class, 'saveAddress'])->middleware('auth:sanctum');
-Route::get('/address', [AddressController::class, 'getUserAddresses'])->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/dadata/suggestions', [DaDataController::class, 'getSuggestions'])->name('dadata.suggestions');
+    Route::post('/address', [AddressController::class, 'saveAddress'])->name('address.save');
+    Route::get('/address', [AddressController::class, 'getUserAddresses'])->name('address.list');
+});
