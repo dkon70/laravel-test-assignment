@@ -9,16 +9,12 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function __construct(
-        private readonly AuthService $authService,
-    ) {}
-
-    public function login(AuthRequest $request): JsonResponse
+    public function login(AuthRequest $request, AuthService $authService): JsonResponse
     {
         $data = $request->validated();
 
         try {
-            $this->authService->login($data);
+            $authService->login($data);
 
             return response()->json(null);
         } catch (ValidationException $e) {
@@ -29,9 +25,9 @@ class AuthController extends Controller
         }
     }
 
-    public function logout(): JsonResponse
+    public function logout(AuthService $authService): JsonResponse
     {
-        $this->authService->logout();
+        $authService->logout();
 
         return response()->json(null);
     }
