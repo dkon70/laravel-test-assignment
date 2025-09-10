@@ -20,8 +20,24 @@ services:
     networks:
       - app-network
 
+  redis:
+    container_name: redis
+    image: redis:alpine
+    ports:
+      - ${REDIS_PORT}:${REDIS_PORT}
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      retries: 5
+      timeout: 5s
+    volumes:
+      - redis_data:/cache
+    networks:
+      - app-network
+
 volumes:
   database_data:
+  redis_data:
 
 networks:
   app-network:

@@ -4,8 +4,8 @@ namespace App\Services;
 
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Env;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Client\Response;
 
 class DaDataService
 {
@@ -18,9 +18,13 @@ class DaDataService
             return [];
         }
 
-        return (array) $this->configureAuth()->post(self::API_URL . self::SUGGESTIONS_ENDPOINT, [
-            'query' => $address,
-        ])->json();
+        $cacheKey = 'dadata_' . md5($address);
+
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($address) {
+            return $this->configureAuth()->post(self::API_URL . self::SUGGESTIONS_ENDPOINT, [
+                'query' => $address,
+            ])->json();
+        });
     }
 
     private function configureAuth(): PendingRequest
