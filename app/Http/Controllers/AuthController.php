@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Auth\AuthRequest;
 use App\Services\AuthService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -13,16 +12,9 @@ class AuthController extends Controller
     {
         $data = $request->validated();
 
-        try {
-            $authService->login($data);
+        $authService->login($data);
 
-            return response()->json(null);
-        } catch (ValidationException $e) {
-            return response()->json([
-                'message' => 'Authentication failed',
-                'errors' => $e->errors(),
-            ], 401);
-        }
+        return response()->json(null);
     }
 
     public function logout(AuthService $authService): JsonResponse

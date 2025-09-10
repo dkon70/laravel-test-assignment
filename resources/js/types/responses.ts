@@ -5,3 +5,8 @@ export interface DaDataSuggestions {
 export interface DaDataResponse {
     suggestions: DaDataSuggestions[]
 }
+
+export interface AddressResponse {
+    id: string
+    address: string
+}
