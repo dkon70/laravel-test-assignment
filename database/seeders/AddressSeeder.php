@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Address;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class AddressSeeder extends Seeder
@@ -12,6 +13,10 @@ class AddressSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $user = User::all()->first();
+
+        Address::factory(5)->create()->each(function ($address) use ($user) {
+            $address->users()->attach($user->id);
+        });
     }
 }
