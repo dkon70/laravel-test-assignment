@@ -62,6 +62,8 @@ const Main = () => {
                     <div className="self-center flex flex-col gap-5 overflow-auto px-6 max-h-[600px]">
                         {suggestions?.length > 0 && suggestions.map((suggestion) => (
                             <AddressCard
+                                buttonLabel="💾"
+                                buttonDisabled={userAddresses.includes(suggestion.value)}
                                 onButtonClick={() => handleSaveAddress(suggestion.value)}
                                 key={suggestion.value}
                                 address={suggestion.value}
@@ -74,6 +76,7 @@ const Main = () => {
                     <section className="h-full overflow-auto flex flex-col gap-3 pt-6 max-h-[600px]">
                         {userAddresses.length > 0 && userAddresses.map((userAddress) => (
                             <AddressCard
+                                buttonLabel="❌"
                                 onButtonClick={console.log}
                                 key={userAddress}
                                 address={userAddress}
