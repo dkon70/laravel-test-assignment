@@ -1,12 +1,4 @@
 ### Запуск
-Скопировать .env
-```bash
-cp .env.example .env
-```
-Добавить токен Dadata в .env
-```dotenv
-DADATA_TOKEN=!changeMe!
-```
 Установить зависимости и собрать фронт
 ```bash
 composer install
